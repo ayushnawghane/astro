@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro — Celestial Editorial</title>
+  <meta name="description" content="An antique star-atlas plate redrawn as a fashion-editorial astrology column. Real-time chart readings and consultations with vetted Vedic scholars.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#" class="wordmark" id="nav-logo">ASTRO</a>
+    <nav class="nav-links">
+      <a href="#about" class="nav-link" id="nav-link-about">§ About</a>
+      <a href="#services" class="nav-link" id="nav-link-services">§ Services</a>
+      <a href="#spotlight" class="nav-link" id="nav-link-spotlight">§ Spotlight</a>
+      <a href="#first-free" class="btn-gold-outline" id="nav-btn-cta">Read your chart</a>
+    </nav>
+    <button class="mobile-menu-toggle" aria-label="Toggle Menu" id="mobile-toggle">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <!-- Sky Chart Background -->
+      <div class="sky-chart-container" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000" fill="none" class="sky-chart-svg" xmlns="http://www.w3.org/2000/svg">
+          <!-- Declination Grid Circles -->
+          <circle cx="500" cy="500" r="450" class="grid-line" stroke="#2A2733" stroke-width="0.75" />
+          <circle cx="500" cy="500" r="350" class="grid-line" stroke="#2A2733" stroke-width="0.75" />
+          <circle cx="500" cy="500" r="250" class="grid-line" stroke="#2A2733" stroke-dasharray="4 4" stroke-width="0.75" />
+          <circle cx="500" cy="500" r="150" class="grid-line" stroke="#2A2733" stroke-width="0.75" />
+          <circle cx="500" cy="500" r="50" class="grid-line" stroke="#2A2733" stroke-width="0.5" />
+          
+          <!-- RA Axis Lines -->
+          <line x1="500" y1="50" x2="500" y2="950" class="grid-line" stroke="#2A2733" stroke-width="0.75" />
+          <line x1="50" y1="500" x2="950" y2="500" class="grid-line" stroke="#2A2733" stroke-width="0.75" />
+          <line x1="182" y1="182" x2="818" y2="818" class="grid-line" stroke="#2A2733" stroke-width="0.5" stroke-dasharray="2 2" />
+          <line x1="182" y1="818" x2="818" y2="182" class="grid-line" stroke="#2A2733" stroke-width="0.5" stroke-dasharray="2 2" />
+
+          <!-- Ursa Major Constellation -->
+          <path d="M220,280 L290,260 L330,300 L280,340 Z M280,340 L230,370 L170,390" class="constellation-line" />
+          <!-- Cassiopeia -->
+          <path d="M720,200 L760,170 L790,210 L840,180 L880,220" class="constellation-line" />
+          <!-- Cygnus (Northern Cross) -->
+          <path d="M780,680 L850,710 M810,640 L830,760 M830,760 L870,820" class="constellation-line" />
+          <!-- Orion -->
+          <path d="M180,680 L240,660 L260,740 L200,760 Z M210,700 L230,720 M180,680 L140,640 M240,660 L280,620 M200,760 L170,820 M260,740 L290,800" class="constellation-line" />
+          <!-- Celestial Equator Indicator -->
+          <path d="M 500, 50 A 450,450 0 0,1 950,500" class="constellation-line-slow" />
+          <path d="M 500, 950 A 450,450 0 0,1 50,500" class="constellation-line-slow" />
+
+          <!-- Stars (Points) -->
+          <!-- Ursa Major Stars -->
+          <circle cx="220" cy="280" r="4" class="star-point star-bright" />
+          <circle cx="290" cy="260" r="3.5" class="star-point" />
+          <circle cx="330" cy="300" r="4.5" class="star-point star-bright" />
+          <circle cx="280" cy="340" r="3" class="star-point" />
+          <circle cx="230" cy="370" r="3.5" class="star-point" />
+          <circle cx="170" cy="390" r="4" class="star-point star-bright" />
+          <!-- Cassiopeia Stars -->
+          <circle cx="720" cy="200" r="4.5" class="star-point star-bright" />
+          <circle cx="760" cy="170" r="4" class="star-point" />
+          <circle cx="790" cy="210" r="3.5" class="star-point" />
+          <circle cx="840" cy="180" r="4" class="star-point star-bright" />
+          <circle cx="880" cy="220" r="4.5" class="star-point star-bright" />
+          <!-- Cygnus Stars -->
+          <circle cx="780" cy="680" r="4" class="star-point" />
+          <circle cx="850" cy="710" r="3.5" class="star-point" />
+          <circle cx="810" cy="640" r="4.5" class="star-point star-bright" />
+          <circle cx="830" cy="760" r="5" class="star-point star-bright" />
+          <circle cx="870" cy="820" r="3.5" class="star-point" />
+          <!-- Orion Stars -->
+          <circle cx="180" cy="680" r="4" class="star-point" />
+          <circle cx="240" cy="660" r="4.5" class="star-point star-bright" />
+          <circle cx="260" cy="740" r="4" class="star-point" />
+          <circle cx="200" cy="760" r="4.5" class="star-point star-bright" />
+          <circle cx="210" cy="700" r="3" class="star-point" />
+          <circle cx="230" cy="720" r="3" class="star-point" />
+          <circle cx="140" cy="640" r="3.5" class="star-point" />
+          <circle cx="280" cy="620" r="3" class="star-point" />
+          <circle cx="170" cy="820" r="4.5" class="star-point star-bright" />
+          <circle cx="290" cy="800" r="5" class="star-point star-bright" />
+
+          <!-- Background random fine stars -->
+          <circle cx="450" cy="120" r="1.5" class="star-point star-dim" />
+          <circle cx="610" cy="150" r="1.2" class="star-point star-dim" />
+          <circle cx="340" cy="550" r="1.5" class="star-point star-dim" />
+          <circle cx="580" cy="720" r="1" class="star-point star-dim" />
+          <circle cx="880" cy="450" r="1.7" class="star-point star-dim" />
+          <circle cx="120" cy="480" r="1.2" class="star-point star-dim" />
+          <circle cx="480" cy="850" r="1.5" class="star-point star-dim" />
+          <circle cx="310" cy="820" r="1" class="star-point star-dim" />
+          <circle cx="670" cy="380" r="1.6" class="star-point star-dim" />
+        </svg>
+      </div>
+
+      <!-- Astrolabe Bezel Behind Copy -->
+      <div class="astrolabe-container" aria-hidden="true">
+        <svg viewBox="0 0 600 600" fill="none" class="astrolabe-ring" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="300" cy="300" r="285" stroke="#C8A24A" stroke-width="0.75" stroke-dasharray="1 4" />
+          <circle cx="300" cy="300" r="275" stroke="#C8A24A" stroke-width="0.5" />
+          <circle cx="300" cy="300" r="260" stroke="#C8A24A" stroke-width="0.75" stroke-dasharray="6 30" />
+          <circle cx="300" cy="300" r="250" stroke="#C8A24A" stroke-width="0.25" />
+          <circle cx="300" cy="300" r="240" stroke="#C8A24A" stroke-width="0.5" stroke-dasharray="1 1.5" />
+          <circle cx="300" cy="300" r="180" stroke="#C8A24A" stroke-width="0.5" stroke-dasharray="4 8" />
+          
+          <!-- Cardinal Marks -->
+          <text x="300" y="45" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#C8A24A" text-anchor="middle" letter-spacing="0">N 000°</text>
+          <text x="565" y="303" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#C8A24A" text-anchor="middle" letter-spacing="0">E 090°</text>
+          <text x="300" y="565" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#C8A24A" text-anchor="middle" letter-spacing="0">S 180°</text>
+          <text x="35" y="303" font-family="'IBM Plex Mono', monospace" font-size="10" fill="#C8A24A" text-anchor="middle" letter-spacing="0">W 270°</text>
+        </svg>
+      </div>
+
+      <!-- Hero Copy -->
+      <div class="hero-content">
+        <span class="hero-eyebrow animate-fade-in-up">AN ASTROLOGY ATLAS, LIVE</span>
+        <h1 class="hero-title animate-fade-in-up" style="animation-delay: 200ms;">
+          Your sky, <span class="serif-italic">charted</span> in real time.
+        </h1>
+        <p class="hero-sub animate-fade-in-up" style="animation-delay: 400ms;">
+          Kundli, horoscope, and a real astrologer on call — read together, not separately.
+        </p>
+        <div class="hero-ctas animate-fade-in-up" style="animation-delay: 600ms;">
+          <a href="#first-free" class="btn-gold-outline" id="hero-cta-primary">Read your chart</a>
+          <a href="#services" class="btn-text-link" id="hero-cta-secondary">Talk to an astrologer</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip">
+      <div class="trust-strip-inner">
+        <span class="trust-item">420+ Verified Astrologers</span>
+        <span class="trust-divider">·</span>
+        <span class="trust-item">7 Languages Supported</span>
+        <span class="trust-divider">·</span>
+        <span class="trust-item">1st Chat is Complimentary</span>
+      </div>
+    </div>
+
+    <!-- Section: What Astro Reads -->
+    <section class="editorial-section" id="services">
+      <div class="section-container">
+        <span class="section-eyebrow">RA 14H 09M / DEC +19°</span>
+        <h2 class="section-title">What Astro Reads</h2>
+        
+        <div class="services-grid">
+          <!-- Kundli -->
+          <div class="service-column scroll-reveal">
+            <div class="service-icon-wrapper">
+              <svg viewBox="0 0 100 100" fill="none" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <rect x="15" y="15" width="70" height="70" stroke="#C8A24A" stroke-width="1.2" />
+                <line x1="15" y1="15" x2="85" y2="85" stroke="#C8A24A" stroke-width="1.2" />
+                <line x1="85" y1="15" x2="15" y2="85" stroke="#C8A24A" stroke-width="1.2" />
+                <line x1="50" y1="15" x2="50" y2="85" stroke="#C8A24A" stroke-width="0.75" stroke-dasharray="2 2" />
+                <line x1="15" y1="50" x2="85" y2="50" stroke="#C8A24A" stroke-width="0.75" stroke-dasharray="2 2" />
+                <circle cx="50" cy="50" r="18" stroke="#C8A24A" stroke-width="1" />
+                <circle cx="50" cy="50" r="4" fill="#C8A24A" />
+              </svg>
+            </div>
+            <h3 class="service-name">Kundli & Birth Charts</h3>
+            <p class="service-description">
+              Generate your planetary placements. A precise map of the heavens mapped at your exact moment of origin. Explore life path blueprints and planetary alignments.
+            </p>
+          </div>
+
+          <!-- Horoscope -->
+          <div class="service-column scroll-reveal">
+            <div class="service-icon-wrapper">
+              <svg viewBox="0 0 100 100" fill="none" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="35" stroke="#C8A24A" stroke-width="1.2" />
+                <circle cx="50" cy="50" r="28" stroke="#C8A24A" stroke-width="0.75" stroke-dasharray="3 3" />
+                <path d="M 50,15 A 35,35 0 0,1 85,50" stroke="#C8A24A" stroke-width="2" />
+                <circle cx="50" cy="15" r="4" fill="#C8A24A" />
+                <circle cx="85" cy="50" r="3" fill="#C8A24A" />
+                <circle cx="50" cy="50" r="8" stroke="#C8A24A" stroke-width="1" />
+                <line x1="50" y1="25" x2="50" y2="42" stroke="#C8A24A" stroke-width="1" />
+              </svg>
+            </div>
+            <h3 class="service-name">Daily Ephemeris</h3>
+            <p class="service-description">
+              Track daily planetary transits against your natal chart. Receive clear, written insights updated with every major degree shift, solar cycle, and lunar phase transition.
+            </p>
+          </div>
+
+          <!-- Consultation -->
+          <div class="service-column scroll-reveal">
+            <div class="service-icon-wrapper">
+              <svg viewBox="0 0 100 100" fill="none" class="service-icon" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="35" cy="50" r="20" stroke="#C8A24A" stroke-width="1.2" />
+                <circle cx="65" cy="50" r="20" stroke="#C8A24A" stroke-width="1.2" />
+                <line x1="35" y1="50" x2="65" y2="50" stroke="#C8A24A" stroke-width="0.75" stroke-dasharray="2 2" />
+                <circle cx="50" cy="50" r="3" fill="#C8A24A" />
+                <path d="M 35,30 A 25,25 0 0,1 65,30" stroke="#C8A24A" stroke-width="0.75" />
+                <path d="M 35,70 A 25,25 0 0,0 65,70" stroke="#C8A24A" stroke-width="0.75" />
+              </svg>
+            </div>
+            <h3 class="service-name">Scholar Consultations</h3>
+            <p class="service-description">
+              Connect with vetted Vedic scholars. One-on-one sessions translating complex astronomical aspects into active counsel, tailored directly to your personal questions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Astrologer Spotlight -->
+    <section class="editorial-section" id="spotlight">
+      <div class="section-container">
+        <span class="section-eyebrow">§ ARIES — VIRGO</span>
+        <h2 class="section-title">Astrologer Spotlight</h2>
+        
+        <div class="spotlight-block scroll-reveal">
+          <div class="portrait-column">
+            <!-- Portrait frame with gold corner ticks -->
+            <div class="portrait-frame">
+              <!-- Corner ticks -->
+              <span class="tick tick-tl"></span>
+              <span class="tick tick-tr"></span>
+              <span class="tick tick-bl"></span>
+              <span class="tick tick-br"></span>
+              <img src="assets/astrologer-portrait.png" alt="Dr. Ananya Mehta" class="portrait-image">
+            </div>
+          </div>
+          <div class="quote-column">
+            <blockquote class="pull-quote">
+              “The reading wasn’t just accurate; it felt like looking at a blueprint of my own mind. The alignment of the houses made years of patterns clear in under an hour.”
+            </blockquote>
+            <div class="quote-attribution">
+              <span class="attribution-name">DR. ANANYA MEHTA</span>
+              <span class="attribution-title">Vedic Scholar, 15 Years Experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: First Reading, Free -->
+    <section class="editorial-section split-section" id="first-free">
+      <div class="section-container">
+        <div class="split-layout">
+          <div class="split-left scroll-reveal">
+            <span class="section-eyebrow">ELEVATION 2430M / HORIZON 0°</span>
+            <h2 class="split-title">Begin with a clean canvas.</h2>
+            <p class="split-body">
+              Your first 10-minute consultation is fully hosted by us. No subscription gates, no automated scripts. Just you, a scholar, and the charts. Let the universe declare itself without any filters.
+            </p>
+            <div style="margin-top: 2.5rem;">
+              <a href="#" class="btn-gold-outline" id="claim-free-cta">Claim free session</a>
+            </div>
+          </div>
+          
+          <div class="split-right scroll-reveal">
+            <!-- Kundli-wheel SVG diagram -->
+            <div class="kundli-wheel-container">
+              <svg viewBox="0 0 400 400" class="kundli-wheel-svg" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outermost bezel -->
+                <circle cx="200" cy="200" r="180" stroke="#C8A24A" stroke-width="1.2" />
+                <circle cx="200" cy="200" r="172" stroke="#C8A24A" stroke-width="0.5" stroke-dasharray="2 3" />
+                <circle cx="200" cy="200" r="160" stroke="#C8A24A" stroke-width="0.75" />
+                
+                <!-- Inner divisions -->
+                <circle cx="200" cy="200" r="110" stroke="#2A2733" stroke-width="0.75" />
+                <circle cx="200" cy="200" r="60" stroke="#C8A24A" stroke-width="0.75" />
+                
+                <!-- Houses lines (12 divisions) -->
+                <line x1="200" y1="20" x2="200" y2="380" stroke="#2A2733" stroke-width="0.75" />
+                <line x1="20" y1="200" x2="380" y2="200" stroke="#2A2733" stroke-width="0.75" />
+                
+                <line x1="73" y1="73" x2="327" y2="327" stroke="#2A2733" stroke-width="0.5" stroke-dasharray="2 2" />
+                <line x1="73" y1="327" x2="327" y2="73" stroke="#2A2733" stroke-width="0.5" stroke-dasharray="2 2" />
+                
+                <!-- House glyph marks or numerals -->
+                <text x="200" y="50" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">I</text>
+                <text x="275" y="70" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">II</text>
+                <text x="325" y="125" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">III</text>
+                <text x="350" y="203" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">IV</text>
+                <text x="325" y="280" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">V</text>
+                <text x="275" y="335" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">VI</text>
+                <text x="200" y="358" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">VII</text>
+                <text x="125" y="335" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">VIII</text>
+                <text x="75" y="280" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">IX</text>
+                <text x="50" y="203" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">X</text>
+                <text x="75" y="125" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">XI</text>
+                <text x="125" y="70" font-family="'IBM Plex Mono', monospace" font-size="8" fill="#8A7038" text-anchor="middle">XII</text>
+
+                <!-- Center graphic -->
+                <polygon points="200,185 212,200 200,215 188,200" fill="#C8A24A" opacity="0.8" />
+                <circle cx="200" cy="200" r="3" fill="#0B0A10" />
+
+                <!-- Outer astrological degree ticks -->
+                <!-- Dynamic concentric dash rings -->
+                <circle cx="200" cy="200" r="166" stroke="#C8A24A" stroke-width="2" stroke-dasharray="1 5.7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <a href="#" class="wordmark footer-logo">ASTRO</a>
+          <p class="footer-tagline">
+            An observatory of self. Translating cosmic geometry into clear human navigation.
+          </p>
+          <span class="footer-coord">RA 00H 08M / DEC +29°</span>
+        </div>
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h4 class="footer-header">CHANNELS</h4>
+          <ul class="footer-links">
+            <li><a href="#first-free">Kundli Readings</a></li>
+            <li><a href="#services">Ephemeris Engine</a></li>
+            <li><a href="#spotlight">Scholar Network</a></li>
+          </ul>
+        </div>
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4 class="footer-header">COMPASS</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Charter</a></li>
+            <li><a href="#">Terms of Aspect</a></li>
+            <li><a href="#">Security Nodes</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <span class="footer-signoff">ASTRO — CHARTED DAILY SINCE 2026</span>
+        <span class="footer-copyright">&copy; 2026 Astro. All paths aligned.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,925 @@
+/* Cosmic Mystic Style System */
+
+:root {
+  --cm-bg:        #100A1F;  /* deep ink-violet base */
+  --cm-card:      #1B1230;  /* card stock surface */
+  --cm-cream:     #F3EBDD;  /* card-face cream */
+  --cm-magenta:   #FF4FA3;  /* electric magenta — primary accent */
+  --cm-chartreuse:#D4FF6A;  /* acid chartreuse — secondary accent */
+  --cm-violet-2:  #6E3FE0;  /* mid violet — holographic partner */
+  --cm-ink-text:  #E9E2F5;  /* primary text on dark */
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cm-bg);
+}
+
+body {
+  font-family: 'Schibsted Grotesk', sans-serif;
+  background-color: var(--cm-bg);
+  color: var(--cm-ink-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  color: var(--cm-cream);
+  line-height: 1;
+}
+
+p {
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Navigation */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 4%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.wordmark {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cm-cream);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+
+.wordmark:hover {
+  color: var(--cm-magenta);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  font-family: 'Schibsted Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cm-ink-text);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--cm-magenta);
+}
+
+/* Chunky Button System */
+.btn-chunky {
+  display: inline-block;
+  font-family: 'Schibsted Grotesk', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--cm-bg);
+  background-color: var(--cm-magenta);
+  border: 2px solid var(--cm-magenta);
+  border-radius: 50px;
+  padding: 0.9rem 2.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0px var(--cm-chartreuse);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.btn-chunky:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--cm-chartreuse);
+}
+
+.btn-chunky:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--cm-chartreuse);
+}
+
+.btn-chartreuse {
+  background-color: var(--cm-chartreuse);
+  border-color: var(--cm-chartreuse);
+  color: var(--cm-bg);
+  box-shadow: 4px 4px 0px var(--cm-magenta);
+}
+
+.btn-chartreuse:hover {
+  box-shadow: 6px 6px 0px var(--cm-magenta);
+}
+
+.btn-chartreuse:active {
+  box-shadow: 0px 0px 0px var(--cm-magenta);
+}
+
+.btn-nav-cta {
+  padding: 0.6rem 1.5rem;
+  font-size: 0.75rem;
+}
+
+/* Mobile Toggle */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 22px;
+  height: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-menu-toggle .bar {
+  width: 100%;
+  height: 2px;
+  background-color: var(--cm-cream);
+  transition: all 0.3s ease;
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 4% 4rem 4%;
+  overflow: hidden;
+}
+
+/* Oversized Tarot Card */
+.hero-tarot-card {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  border: 2px solid var(--cm-magenta);
+  border-radius: 0 32px 32px 32px;
+  clip-path: polygon(0 36px, 36px 36px, 36px 0, 100% 0, 100% 100%, 0 100%);
+  background-color: var(--cm-card);
+  padding: 4.5rem 3rem 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  min-height: 600px;
+  box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: scale(0.92) rotate(4deg) translateY(30px);
+  animation: dealIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes dealIn {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+.card-inner-border {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 1px solid rgba(255, 79, 163, 0.35);
+  border-radius: 0 28px 28px 28px;
+  clip-path: polygon(0 31px, 31px 31px, 31px 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Holographic Sheen Overlay */
+.card-foil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  background: conic-gradient(
+    from 135deg at var(--foil-x, 50%) var(--foil-y, 50%),
+    var(--cm-magenta),
+    var(--cm-violet-2),
+    var(--cm-chartreuse),
+    var(--cm-magenta)
+  );
+  background-size: 200% 200%;
+  z-index: 2;
+  animation: foilFadeIn 0.8s ease 0.6s forwards, foilDrift 8s linear infinite 0.6s;
+}
+
+@keyframes foilFadeIn {
+  to { opacity: 0.18; }
+}
+
+@keyframes foilDrift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Suit mark (top-left) */
+.suit-mark {
+  position: absolute;
+  top: 15px;
+  left: 50px;
+  width: 32px;
+  height: 32px;
+  z-index: 5;
+}
+
+.suit-mark-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.card-stamped-number {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--cm-cream);
+  opacity: 0.65;
+  z-index: 5;
+}
+
+.card-content {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  margin-top: 1.5rem;
+}
+
+.card-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.02em;
+  margin-top: 1.5rem;
+}
+
+.card-sub {
+  font-size: 1.05rem;
+  opacity: 0.8;
+  margin-top: 1.5rem;
+  max-width: 400px;
+}
+
+.card-cta-wrapper {
+  margin-top: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.marginalia-note {
+  font-family: 'Caveat', cursive;
+  font-size: 1.35rem;
+  color: var(--cm-chartreuse);
+  transform: rotate(-3deg);
+  margin-left: 10px;
+  display: inline-block;
+}
+
+/* Standard Sections */
+.cards-section, .astrologer-section {
+  padding: 7rem 4%;
+  position: relative;
+}
+
+.section-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.section-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.9rem;
+  color: var(--cm-magenta);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  letter-spacing: -0.01em;
+}
+
+/* Cards Spread Layout */
+.cards-fan-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2rem 0;
+  perspective: 1200px;
+}
+
+.fan-card {
+  position: relative;
+  width: 290px;
+  height: 390px;
+  background-color: var(--cm-card);
+  border: 2px solid var(--cm-cream);
+  border-radius: 0 20px 20px 20px;
+  clip-path: polygon(0 24px, 24px 24px, 24px 0, 100% 0, 100% 100%, 0 100%);
+  padding: 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(40px) rotate(0deg);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+}
+
+.fan-card .card-inner-border {
+  border-color: rgba(243, 235, 221, 0.3);
+  border-radius: 0 16px 16px 16px;
+  clip-path: polygon(0 20px, 20px 20px, 20px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.fan-card .suit-mark {
+  left: 36px;
+  top: 12px;
+  width: 18px;
+  height: 18px;
+}
+
+.fan-card .card-stamped-number {
+  top: 14px;
+  right: 18px;
+  font-size: 0.65rem;
+}
+
+/* Scroll Active Fan State */
+.cards-fan-container.active .fan-card {
+  opacity: 1;
+}
+
+.cards-fan-container.active .fan-card.index-1 {
+  transform: rotate(-3deg) translateY(0);
+}
+
+.cards-fan-container.active .fan-card.index-2 {
+  transform: rotate(0deg) translateY(-8px);
+  transition-delay: 100ms;
+}
+
+.cards-fan-container.active .fan-card.index-3 {
+  transform: rotate(3deg) translateY(0);
+  transition-delay: 200ms;
+}
+
+/* Hover effect on desktop */
+@media (min-width: 769px) {
+  .fan-card:hover {
+    border-color: var(--cm-magenta);
+    transform: scale(1.04) translateY(-15px) !important;
+    z-index: 10;
+    box-shadow: 0 15px 40px rgba(255, 79, 163, 0.2);
+  }
+}
+
+.fan-card-body {
+  position: relative;
+  z-index: 5;
+  margin-top: 3.5rem;
+}
+
+.fan-card-title {
+  font-size: 1.5rem;
+  color: var(--cm-cream);
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.fan-card-desc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+/* Astrologer Spotlight */
+.spotlight-card {
+  position: relative;
+  background-color: var(--cm-card);
+  border: 2px solid var(--cm-magenta);
+  border-radius: 0 32px 32px 32px;
+  clip-path: polygon(0 36px, 36px 36px, 36px 0, 100% 0, 100% 100%, 0 100%);
+  padding: 4.5rem 3.5rem;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+}
+
+.spotlight-card .card-inner-border {
+  border-color: rgba(255, 79, 163, 0.35);
+}
+
+.spotlight-layout {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 4.5rem;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+.spotlight-img-wrapper {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--cm-cream);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.spotlight-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(105%) brightness(95%);
+  transition: transform 0.5s ease;
+}
+
+.spotlight-card:hover .spotlight-img {
+  transform: scale(1.03);
+}
+
+.foil-badge-corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: linear-gradient(135deg, var(--cm-magenta), var(--cm-violet-2), var(--cm-chartreuse));
+  padding: 1.8rem 2.5rem 0.5rem 2.5rem;
+  transform: rotate(45deg) translate(0.3rem, -1.8rem);
+  transform-origin: center;
+  width: 160px;
+  text-align: center;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.badge-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: translateX(-100%);
+  animation: shine 4s infinite ease-in-out;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  35%, 100% { transform: translateX(100%); }
+}
+
+.badge-text {
+  font-family: 'Schibsted Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.65rem;
+  color: var(--cm-bg);
+  letter-spacing: 0.18em;
+}
+
+.spotlight-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.spotlight-tag {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cm-magenta);
+  letter-spacing: 0.08em;
+}
+
+.spotlight-name {
+  font-size: 3rem;
+  letter-spacing: -0.02em;
+}
+
+.spotlight-quote {
+  font-family: 'Caveat', cursive;
+  font-size: 1.85rem;
+  color: var(--cm-cream);
+  line-height: 1.3;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.spotlight-metrics {
+  display: flex;
+  gap: 3rem;
+  margin-top: 1rem;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metric-val {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 1.8rem;
+  color: var(--cm-chartreuse);
+}
+
+.metric-lbl {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+
+/* Free Chat Band (Full Width) */
+.free-chat-band {
+  position: relative;
+  background-color: var(--cm-violet-2);
+  padding: 8rem 4%;
+  overflow: hidden;
+  text-align: center;
+}
+
+.band-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 79, 163, 0.2), transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(212, 255, 106, 0.15), transparent 45%);
+  pointer-events: none;
+}
+
+.band-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.band-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.9rem;
+  color: var(--cm-chartreuse);
+  letter-spacing: 0.15em;
+}
+
+.band-title {
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  color: var(--cm-cream);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.band-desc {
+  font-size: 1.2rem;
+  color: var(--cm-ink-text);
+  opacity: 0.9;
+  max-width: 600px;
+}
+
+/* Footer */
+.footer {
+  position: relative;
+  background-color: var(--cm-bg);
+  border-top: 1px solid rgba(243, 235, 221, 0.08);
+  padding: 6rem 4% 3rem 4%;
+  overflow: hidden;
+}
+
+.footer-watermark {
+  position: absolute;
+  bottom: -30px;
+  left: -20px;
+  width: 250px;
+  height: 250px;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.watermark-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 5;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-bottom: 5rem;
+}
+
+.footer-grid {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Stamped Card Link */
+.footer-card-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 110px;
+  height: 140px;
+  background-color: var(--cm-card);
+  border: 1px solid rgba(243, 235, 221, 0.15);
+  border-radius: 0 12px 12px 12px;
+  clip-path: polygon(0 16px, 16px 16px, 16px 0, 100% 0, 100% 100%, 0 100%);
+  padding: 1.25rem 0.9rem;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.footer-card-link:hover {
+  border-color: var(--cm-magenta);
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(255, 79, 163, 0.2);
+}
+
+.card-link-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.75rem;
+  color: var(--cm-magenta);
+}
+
+.card-link-txt {
+  font-family: 'Schibsted Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--cm-cream);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(243, 235, 221, 0.08);
+  padding-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-stamped-label {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 0.75rem;
+  color: var(--cm-cream);
+  opacity: 0.8;
+  letter-spacing: 0.12em;
+}
+
+.footer-copyright {
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+/* Scroll reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keyboard focus */
+*:focus-visible {
+  outline: 2px dashed var(--cm-magenta);
+  outline-offset: 4px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .spotlight-card {
+    padding: 3.5rem 2.5rem;
+  }
+  .spotlight-layout {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    position: fixed;
+    background-color: rgba(16, 10, 31, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(243, 235, 221, 0.05);
+    padding: 1.25rem 6%;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 65px);
+    background-color: var(--cm-bg);
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem;
+    padding: 2rem;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+
+  .nav-links.active {
+    transform: translateY(0);
+  }
+
+  .navbar.menu-open .mobile-menu-toggle .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .navbar.menu-open .mobile-menu-toggle .bar:nth-child(2) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .hero-section {
+    padding: 7rem 6% 3rem 6%;
+  }
+
+  .hero-tarot-card {
+    padding: 3.5rem 2rem 2.5rem 2rem;
+    min-height: 520px;
+  }
+
+  .suit-mark {
+    left: 45px;
+  }
+
+  .cards-section, .astrologer-section {
+    padding: 5rem 6%;
+  }
+
+  .cards-fan-container {
+    flex-direction: column;
+    gap: 2.5rem;
+    padding: 1rem 0;
+  }
+
+  .fan-card {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    min-height: 280px;
+    transform: none !important;
+  }
+
+  .cards-fan-container.active .fan-card.index-2 {
+    transform: none !important;
+  }
+
+  .spotlight-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .spotlight-img-wrapper {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .spotlight-info {
+    text-align: center;
+    align-items: center;
+  }
+
+  .spotlight-quote {
+    font-size: 1.6rem;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3.5rem;
+  }
+
+  .footer-grid {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-tarot-card {
+    padding: 3rem 1.5rem;
+  }
+  .card-title {
+    font-size: 1.75rem;
+  }
+  .spotlight-card {
+    padding: 2.5rem 1.5rem;
+  }
+  .spotlight-name {
+    font-size: 2.25rem;
+  }
+  .footer-grid {
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+  .hero-tarot-card {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .card-foil {
+    animation: none !important;
+    opacity: 0.12 !important;
+  }
+  .cards-fan-container.active .fan-card {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .badge-sheen {
+    animation: none !important;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

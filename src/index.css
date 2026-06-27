@@ -1,0 +1,445 @@
+/* Celestia Design System — Warm Obsidian */
+
+:root {
+  --void:     #0B0908;
+  --parch:    #E2D5B8;
+  --amber:    #C88A2A;
+  --amber-lo: rgba(200,138,42,.12);
+  --amber-md: rgba(200,138,42,.32);
+  --ash:      #8C8279;
+  --card-bg:  #141210;
+  --card-bd:  rgba(200,138,42,.16);
+
+  /* font aliases kept for any legacy components */
+  --bg-deep:  #0B0908;
+  --bg-space: #100D0B;
+  --bg-card:  #141210;
+  --bg-card-hover: #1C1915;
+  --bg-input: #0E0C0A;
+
+  --color-gold-primary:  #C88A2A;
+  --color-gold-secondary:#d9a040;
+  --color-gold-glow:     rgba(200,138,42,.08);
+  --color-gold-border:   rgba(200,138,42,.22);
+  --color-gold-border-focus: rgba(200,138,42,.6);
+  --color-orange-accent: #7B2D1A;
+  --color-orange-glow:   rgba(123,45,26,.08);
+
+  --color-text-primary:  #E2D5B8;
+  --color-text-secondary:#8C8279;
+  --color-text-muted:    #4E4540;
+
+  --status-online:  #4ade80;
+  --status-busy:    #f87171;
+  --status-offline: #6b7280;
+
+  --transition-base:   200ms ease;
+  --transition-smooth: all 200ms ease;
+  --shadow-card: 0 4px 32px rgba(11,9,8,.7);
+  --radius-card: 4px;
+  --radius-pill: 999px;
+  --spacing-section: 96px;
+
+  --f-display: 'Cinzel', serif;
+  --f-serif:   'Crimson Pro', Georgia, serif;
+  --f-mono:    'IBM Plex Mono', monospace;
+  --font-heading: 'Cinzel', serif;
+  --font-body:    'Crimson Pro', Georgia, serif;
+  --font-mono:    'IBM Plex Mono', monospace;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  background-color: #0B0908;
+  color: #E2D5B8;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  /* Subtle warm grain texture via gradient */
+  background-image:
+    radial-gradient(circle at 80% 10%, rgba(200,138,42,.04) 0%, transparent 45%),
+    radial-gradient(circle at 10% 85%, rgba(123,45,26,.05) 0%, transparent 40%);
+  background-attachment: fixed;
+}
+
+
+/* Custom Scrollbar for Celestia */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-border);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-primary);
+}
+
+/* Elegant serif headings and modern body hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-gold-primary);
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-text-primary);
+}
+
+/* Underline link effect */
+.gold-glow-text {
+  color: var(--color-gold-primary);
+  border-bottom: 1px dotted var(--color-gold-primary);
+}
+
+/* Celestia Buttons — Pill shaped, ember-highlighted */
+.gold-btn {
+  background: var(--color-orange-accent);
+  color: var(--void);
+  border: 1px solid var(--color-orange-accent);
+  padding: 10px 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gold-btn:hover {
+  transform: translateY(-2px);
+  background: var(--color-gold-primary);
+  border-color: var(--color-gold-primary);
+  color: var(--void);
+  box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3);
+}
+
+.gold-btn:active {
+  transform: translateY(0);
+}
+
+.gold-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.gold-btn-outline {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-gold-border);
+  padding: 9px 23px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gold-btn-outline:hover {
+  background: rgba(201, 168, 76, 0.08);
+  border-color: var(--color-gold-primary);
+  color: var(--color-gold-primary);
+}
+
+/* Rounded Cards with 1px gold border at 30% opacity */
+.cosmic-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-card);
+  padding: 24px;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.cosmic-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold-primary);
+  box-shadow: 0 8px 32px rgba(201, 168, 76, 0.15);
+}
+
+/* Grid Layouts */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* Ancient astrolabe spinner style */
+.astrolabe-spinner {
+  width: 85px;
+  height: 85px;
+  border: 1px solid var(--color-gold-border);
+  border-radius: 50%;
+  position: relative;
+  animation: spinSlow 40s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.astrolabe-spinner::before {
+  content: '';
+  width: 70px;
+  height: 70px;
+  border: 1px dashed var(--color-gold-primary);
+  border-radius: 50%;
+  position: absolute;
+  animation: spinReverse 25s linear infinite;
+}
+
+.astrolabe-spinner::after {
+  content: '✦';
+  color: var(--color-gold-primary);
+  font-size: 20px;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Form inputs matching the dark observatory style */
+.cosmic-input, .cosmic-select, .cosmic-textarea {
+  width: 100%;
+  background-color: var(--bg-input);
+  border: 1px solid var(--color-gold-border);
+  color: var(--color-text-primary);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  transition: var(--transition-smooth);
+}
+
+.cosmic-input:focus, .cosmic-select:focus, .cosmic-textarea:focus {
+  outline: none;
+  border-color: var(--color-gold-primary);
+  background-color: var(--bg-space);
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.2);
+}
+
+.cosmic-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* Status Badges */
+.badge-online {
+  background: rgba(74, 222, 128, 0.08);
+  color: var(--status-online);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-online::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background-color: var(--status-online);
+  border-radius: 50%;
+}
+
+.badge-busy {
+  background: rgba(248, 113, 113, 0.08);
+  color: var(--status-busy);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-busy::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background-color: var(--status-busy);
+  border-radius: 50%;
+}
+
+.badge-offline {
+  background: rgba(107, 114, 128, 0.08);
+  color: var(--status-offline);
+  border: 1px solid rgba(107, 114, 128, 0.2);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-offline::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background-color: var(--status-offline);
+  border-radius: 50%;
+}
+
+/* Chat bubble styling for Celestia */
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 480px;
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-input);
+  overflow: hidden;
+}
+
+.chat-header {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--color-gold-border);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chat-messages {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  border: 1px solid var(--color-gold-border);
+  border-radius: 8px;
+}
+
+.chat-bubble.astrologer {
+  align-self: flex-start;
+  background-color: var(--bg-card);
+  border-left: 3px solid var(--color-gold-primary);
+}
+
+.chat-bubble.user {
+  align-self: flex-end;
+  background-color: var(--bg-space);
+  border-right: 3px solid var(--color-orange-accent);
+}
+
+.chat-footer {
+  padding: 16px;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--color-gold-border);
+  display: flex;
+  gap: 10px;
+}
+
+/* Kundli North Indian Chart Layout */
+.kundli-chart-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+  max-width: 320px;
+  padding: 15px;
+  border: 1px solid var(--color-gold-border);
+  border-radius: var(--radius-card);
+  background-color: var(--bg-deep);
+}
+
+.kundli-chart-svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Ratings Stars in gold style */
+.rating-gold {
+  color: var(--color-gold-primary);
+  display: inline-flex;
+  gap: 2px;
+  font-family: var(--font-mono);
+}
+
+/* Layout structural pieces */
+.app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  flex-grow: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.app-main {
+  padding: 32px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+}

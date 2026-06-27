@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astro — Cosmic Mystic</title>
+  <meta name="description" content="The landing page is a tarot card you're being dealt. Holographic foil sheen, die-cut corners, and direct consultations with professional tarot and astrological readers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Cinzel+Decorative:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <a href="#" class="wordmark" id="nav-logo">ASTRO</a>
+    <nav class="nav-links">
+      <a href="#chart" class="nav-link">I — The Chart</a>
+      <a href="#astrologer" class="nav-link">II — The Astrologer</a>
+      <a href="#first-chat" class="nav-link">III — Free Chat</a>
+      <a href="#first-chat" class="btn-chunky btn-nav-cta">Get my reading</a>
+    </nav>
+    <button class="mobile-menu-toggle" aria-label="Toggle Menu" id="mobile-toggle">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+      <!-- The Oversized Tarot Card -->
+      <div class="hero-tarot-card">
+        <!-- Double border implementation inside -->
+        <div class="card-inner-border"></div>
+        
+        <!-- Holographic Foil Sheen overlay -->
+        <div class="card-foil" aria-hidden="true"></div>
+
+        <!-- Moon-phase suit mark (top-left) -->
+        <div class="suit-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" class="suit-mark-svg" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 20,4 A 16,16 0 0,0 20,36 A 12,12 0 0,1 20,4 Z" fill="var(--cm-magenta)" />
+            <circle cx="20" cy="20" r="18" stroke="var(--cm-magenta)" stroke-width="0.5" stroke-dasharray="1 3" />
+          </svg>
+        </div>
+
+        <!-- Stamped Card Number -->
+        <div class="card-stamped-number">0 — THE READING</div>
+
+        <!-- Card Content -->
+        <div class="card-content">
+          <h1 class="card-title">The stars already started talking.</h1>
+          <p class="card-sub">
+            Free kundli, daily horoscope, and your first chat with a real astrologer — on us.
+          </p>
+          
+          <div class="card-cta-wrapper">
+            <!-- Caveat marginalia note -->
+            <span class="marginalia-note">psst — your moon sign changes everything</span>
+            <a href="#first-chat" class="btn-chunky">Get my reading</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section I: The Chart (Fanned Tarot Cards) -->
+    <section class="cards-section" id="chart">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-num">I — THE CHART</span>
+          <h2 class="section-title">Decode Your Placements</h2>
+        </div>
+
+        <div class="cards-fan-container">
+          <!-- Card 1: Kundli -->
+          <div class="fan-card index-1">
+            <div class="card-inner-border"></div>
+            <div class="suit-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" class="suit-mark-svg" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 20,4 L 36,20 L 20,36 L 4,20 Z" fill="var(--cm-cream)" />
+              </svg>
+            </div>
+            <div class="card-stamped-number">I.I — KUNDLI</div>
+            <div class="fan-card-body">
+              <h3 class="fan-card-title">Vedic Birth Chart</h3>
+              <p class="fan-card-desc">
+                An absolute layout of the planets at your exact moment of breath. Uncover hidden houses and dynamic aspects.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Horoscope -->
+          <div class="fan-card index-2">
+            <div class="card-inner-border"></div>
+            <div class="suit-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" class="suit-mark-svg" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="20" cy="20" r="12" fill="var(--cm-cream)" />
+                <path d="M 20,4 L 20,36" stroke="var(--cm-magenta)" stroke-width="1" />
+              </svg>
+            </div>
+            <div class="card-stamped-number">I.II — CYCLE</div>
+            <div class="fan-card-body">
+              <h3 class="fan-card-title">Daily Transits</h3>
+              <p class="fan-card-desc">
+                Real-time tracking of the planetary transit map. Updated insights aligned to your rising sign daily.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Matchmaking -->
+          <div class="fan-card index-3">
+            <div class="card-inner-border"></div>
+            <div class="suit-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" class="suit-mark-svg" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 12,20 C 12,12 28,12 28,20 C 28,28 12,28 12,20 Z" fill="var(--cm-cream)" />
+              </svg>
+            </div>
+            <div class="card-stamped-number">I.III — NODES</div>
+            <div class="fan-card-body">
+              <h3 class="fan-card-title">Zodiac Match</h3>
+              <p class="fan-card-desc">
+                Overlay your charts against another. Measure synastry, gun milan scores, and core energetic friction points.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section II: The Astrologer (Spotlight Card) -->
+    <section class="astrologer-section" id="astrologer">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-num">II — THE ASTROLOGER</span>
+          <h2 class="section-title">Verified Cosmic Counsel</h2>
+        </div>
+
+        <div class="spotlight-card scroll-reveal">
+          <div class="card-inner-border"></div>
+          
+          <!-- Holographic badge corner -->
+          <div class="foil-badge-corner" aria-hidden="true">
+            <div class="badge-sheen"></div>
+            <span class="badge-text">VERIFIED</span>
+          </div>
+
+          <div class="spotlight-layout">
+            <div class="spotlight-img-wrapper">
+              <img src="assets/mystic-astrologer.png" alt="Mystic Astrologer" class="spotlight-img">
+            </div>
+            
+            <div class="spotlight-info">
+              <span class="spotlight-tag">EXPERT TAROT & VEDIC READER</span>
+              <h3 class="spotlight-name">Devi Arya</h3>
+              
+              <blockquote class="spotlight-quote">
+                “Your birth chart is not a life sentence — it is a weather report. Let’s look at the storms and the sunshine together.”
+              </blockquote>
+              
+              <div class="spotlight-metrics">
+                <div class="metric">
+                  <span class="metric-val">8.4k+</span>
+                  <span class="metric-lbl">Sessions</span>
+                </div>
+                <div class="metric">
+                  <span class="metric-val">4.9★</span>
+                  <span class="metric-lbl">Rating</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section III: First Chat, Free (Full Width Band) -->
+    <section class="free-chat-band" id="first-chat">
+      <div class="band-sheen" aria-hidden="true"></div>
+      <div class="band-container scroll-reveal">
+        <span class="band-num">III — FIRST CHAT, FREE</span>
+        <h2 class="band-title">Claim your complimentary 10-minute node alignment reading.</h2>
+        <p class="band-desc">
+          No credit cards, no automated response bots. Real readers, real insights, completely free.
+        </p>
+        <div style="margin-top: 2rem;">
+          <a href="#" class="btn-chunky btn-chartreuse">Start free reading</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <!-- Suit mark watermark in background -->
+    <div class="footer-watermark" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" class="watermark-svg" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 100,20 A 80,80 0 0,0 100,180 A 60,60 0 0,1 100,20 Z" fill="var(--cm-card)" opacity="0.1" />
+      </svg>
+    </div>
+
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="#" class="wordmark footer-logo">ASTRO</a>
+        
+        <div class="footer-grid">
+          <!-- Small stamped card styled link -->
+          <a href="#chart" class="footer-card-link">
+            <span class="card-link-num">I</span>
+            <span class="card-link-txt">Placements</span>
+          </a>
+          <a href="#astrologer" class="footer-card-link">
+            <span class="card-link-num">II</span>
+            <span class="card-link-txt">Astrologers</span>
+          </a>
+          <a href="#first-chat" class="footer-card-link">
+            <span class="card-link-num">III</span>
+            <span class="card-link-txt">Free Consult</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-stamped-label">ASTRO — DEALT DAILY SINCE 2026</span>
+        <span class="footer-copyright">&copy; 2026 Astro. All rights aligned.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
